@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuktuk Koffiebar op Locatie | Blije Boon – Smaak, Sfeer & Karakter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:      #f8f0dd;
+    --gold-light: #ebd39d;
+    --gold:       #c9a84c;
+    --dark-brown: #5c4612;
+    --espresso:   #31260a;
+    --grey-brown: #59524b;
+    --black:      #080501;
+    --white:      #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .kallisto {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(8,5,1,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .nav-logo svg { width: 38px; height: 38px; }
+
+  .nav-logo-text {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 0.55rem 1.4rem;
+    opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(8,5,1,0.3) 0%, rgba(8,5,1,0.75) 60%, rgba(8,5,1,1) 100%),
+      url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1800&q=80') center/cover no-repeat;
+    filter: sepia(40%) contrast(1.1);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+    position: relative;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.0;
+    color: var(--white);
+    position: relative;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero h1 .gold { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    font-weight: 300;
+    font-style: italic;
+    margin-top: 1.2rem;
+    max-width: 560px;
+    position: relative;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    position: relative;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 0.9rem 2.2rem;
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(248,240,221,0.4);
+    padding: 0.9rem 2.2rem;
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 6rem 4rem; position: relative; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title .gold { color: var(--gold); }
+
+  .section-body {
+    font-size: 0.95rem;
+    color: rgba(248,240,221,0.75);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ── OPSTELLING ── */
+  .opstelling {
+    background: var(--espresso);
+  }
+
+  .opstelling-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 3.5rem;
+  }
+
+  .opstelling-card {
+    background: rgba(8,5,1,0.6);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .opstelling-card:hover { border-color: rgba(201,168,76,0.5); }
+
+  .opstelling-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .opstelling-card:hover::before { opacity: 1; }
+
+  .opstelling-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .opstelling-card h3 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .opstelling-card p {
+    font-size: 0.88rem;
+    color: rgba(248,240,221,0.7);
+    line-height: 1.7;
+  }
+
+  .opstelling-note {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.3rem 0.8rem;
+  }
+
+  /* ── BASIS BOEKING ── */
+  .basis {
+    background: var(--black);
+  }
+
+  .basis-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .basis-price-block {
+    background: var(--dark-brown);
+    padding: 3rem;
+    border-left: 3px solid var(--gold);
+    position: sticky;
+    top: 8rem;
+  }
+
+  .price-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .price-amount {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: 3.5rem;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .price-note {
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+
+  .includes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .includes-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  .includes-list li .check {
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  .basis-cta {
+    margin-top: 2rem;
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+
+  /* ── ADD-ONS ── */
+  .addons {
+    background: var(--espresso);
+  }
+
+  .addons-intro {
+    font-size: 0.95rem;
+    color: rgba(248,240,221,0.7);
+    font-style: italic;
+    margin-top: 0.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .addons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+
+  .addon-card {
+    background: var(--black);
+    border: 1px solid rgba(201,168,76,0.1);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .addon-card:hover {
+    border-color: rgba(201,168,76,0.45);
+    transform: translateY(-4px);
+  }
+
+  .addon-header {
+    padding: 1.8rem 1.8rem 1.4rem;
+    background: rgba(92,70,18,0.35);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .addon-header.gold-bg {
+    background: var(--gold);
+  }
+
+  .addon-icon { font-size: 1.6rem; margin-bottom: 0.6rem; display: block; }
+
+  .addon-title {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .addon-header.gold-bg .addon-title { color: var(--black); }
+
+  .addon-price {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .addon-header.gold-bg .addon-price { color: var(--black); }
+
+  .addon-body {
+    padding: 1.5rem 1.8rem;
+  }
+
+  .addon-body p {
+    font-size: 0.83rem;
+    color: rgba(248,240,221,0.7);
+    line-height: 1.65;
+    margin-bottom: 0.5rem;
+  }
+
+  .addon-body .addon-items {
+    list-style: none;
+    margin-top: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .addon-body .addon-items li {
+    font-size: 0.82rem;
+    color: rgba(248,240,221,0.8);
+  }
+
+  .addon-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.25rem 0.6rem;
+  }
+
+  .addon-card.wide {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+  }
+
+  .addon-card.wide .addon-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: none;
+    border-right: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .addon-card.wide .addon-body {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  /* ── VOORWAARDEN ── */
+  .voorwaarden {
+    background: var(--black);
+  }
+
+  .voorwaarden-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 3rem;
+  }
+
+  .vw-item {
+    padding: 2rem 1.8rem;
+    background: rgba(49,38,10,0.3);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .vw-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .vw-text {
+    font-size: 0.85rem;
+    color: rgba(248,240,221,0.7);
+    line-height: 1.65;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--dark-brown);
+    padding: 6rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, transparent 50%, rgba(201,168,76,0.05) 100%);
+  }
+
+  .cta-banner h2 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+
+  .cta-banner p {
+    font-size: 1rem;
+    color: var(--gold-light);
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .cta-contacts {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    position: relative;
+  }
+
+  .cta-contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .cta-contact-item .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .cta-contact-item .value {
+    font-size: 0.95rem;
+    color: var(--cream);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .footer-logo {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  footer .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(248,240,221,0.35);
+    letter-spacing: 0.06em;
+  }
+
+  footer .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  footer .footer-links a {
+    font-size: 0.75rem;
+    color: rgba(248,240,221,0.45);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  footer .footer-links a:hover { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .gold-rule {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.3;
+    margin: 0;
+    border: none;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .opstelling-grid,
+    .basis-inner,
+    .addons-grid,
+    .voorwaarden-grid { grid-template-columns: 1fr; }
+    .addon-card.wide { grid-column: span 1; grid-template-columns: 1fr; }
+    .addon-card.wide .addon-header { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.12); }
+    .addon-card.wide .addon-body { flex-direction: column; gap: 1rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .cta-contacts { flex-direction: column; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="30" cy="30" rx="22" ry="14" stroke="#c9a84c" stroke-width="2.5" fill="none"/>
+      <ellipse cx="30" cy="30" rx="10" ry="6" stroke="#c9a84c" stroke-width="2" fill="none"/>
+      <path d="M8 30 Q30 50 52 30" stroke="#c9a84c" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="nav-logo-text">Blije<br>Boon</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Abonnementen</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">Groothandel</a></li>
+    <li><a href="#">Over ons</a></li>
+    <li><a href="#boeking" class="nav-cta">Boek nu</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">☕ Rotterdam · Coffee Catering</div>
+  <h1 class="kallisto">Tuktuk Koffiebar<br><span class="gold">op Locatie</span></h1>
+  <p class="hero-sub">Smaak, sfeer & karakter — waar u ook bent. De Blije Boon tuktuk of mobiele koffiebar komt naar u toe.</p>
+  <div class="hero-actions">
+    <a href="#boeking" class="btn-primary">Bekijk pakketten</a>
+    <a href="#contact" class="btn-secondary">Vraag offerte aan</a>
+  </div>
+</div>
+
+<hr class="gold-rule">
+
+<!-- OPSTELLING -->
+<section class="opstelling">
+  <div class="section-label">Uw keuze</div>
+  <h2 class="section-title">Twee opstellingen,<br><span class="gold">één beleving</span></h2>
+  <p class="section-body">Wij komen naar u toe — buiten met de iconische tuktuk of binnen met de stijlvolle mobiele koffiebar. Beide opstellingen zijn operationeel binnen 5 minuten.</p>
+
+  <div class="opstelling-grid fade-up">
+    <div class="opstelling-card">
+      <span class="opstelling-icon">🛺</span>
+      <h3>Blije Boon Piaggio Apé</h3>
+      <p>Ons icoon op drie wielen. Volledig zelfvoorzienend tot 3 uur service — geen stroom, geen water nodig. Ideaal voor buitenevenementen, markten, bedrijfsterreinen en festivals.</p>
+      <span class="opstelling-note">Geen stroom nodig · max. 3 uur zelfvoorzienend</span>
+    </div>
+    <div class="opstelling-card">
+      <span class="opstelling-icon">☕</span>
+      <h3>Inklapbare Mobiele Koffiebar</h3>
+      <p>Duurzaam, compact en overal binnen op te stellen. Geschikt voor kantoorruimtes, bedrijfshallen, showrooms en elke binnenlocatie. Altijd een stroomaansluiting (230V) nodig.</p>
+      <span class="opstelling-note">Stroomaansluiting verplicht · binnen & buiten</span>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- BASIS BOEKING -->
+<section class="basis" id="boeking">
+  <div class="section-label">Basisboeking</div>
+  <h2 class="section-title">Alles wat u nodig heeft,<br><span class="gold">€ 595,-</span></h2>
+
+  <div class="basis-inner">
+    <div>
+      <p style="font-size:0.95rem; color:rgba(248,240,221,0.75); line-height:1.8; margin-bottom:2rem;">
+        Dit is ons minimum — en dat is al heel veel. Eén vaste prijs, één professionele barista, alles all-in. Geen verborgen kosten. Geen gedoe. Gewoon geweldige koffie voor uw gasten.
+      </p>
+
+      <ul class="includes-list fade-up">
+        <li><span class="check">✓</span><span>1 professionele barista op locatie</span></li>
+        <li><span class="check">✓</span><span>Keuze: Piaggio Apé tuktuk <em>of</em> inklapbare mobiele koffiebar</span></li>
+        <li><span class="check">✓</span><span>Onbeperkt koffie, thee, chai latte & warme chocolademelk</span></li>
+        <li><span class="check">✓</span><span>Huisgemaakte karamel siroop — vers bereid, altijd inbegrepen</span></li>
+        <li><span class="check">✓</span><span>Tot 100 personen · maximaal 3 uur service</span></li>
+        <li><span class="check">✓</span><span>Opstelling en afbraak volledig verzorgd</span></li>
+        <li><span class="check">✓</span><span>Alle apparatuur, specialty koffiebonen & disposables inbegrepen</span></li>
+        <li><span class="check">✓</span><span>Geen reiskosten binnen Rotterdam</span></li>
+        <li><span class="check" style="color:var(--gold-light)">+</span><span>Vanaf 100 gasten: 2e barista inbegrepen voor de beste service (+ € 35,- per serviceuur)</span></li>
+      </ul>
+    </div>
+
+    <div class="basis-price-block fade-up">
+      <p class="price-label">Basisboeking · all-in prijs</p>
+      <p class="price-amount">€ 595,-</p>
+      <p class="price-note">excl. 21% BTW · 3 uur service · tot 100 personen</p>
+      <hr style="border:none; border-top:1px solid rgba(201,168,76,0.2); margin-bottom:1.5rem;">
+      <p style="font-size:0.8rem; color:var(--gold-light); margin-bottom:1.5rem; line-height:1.6;">Wil je er meer uit halen? Voeg add-ons toe naar keuze — zie hieronder.</p>
+      <a href="#contact" class="btn-primary basis-cta">Boek uw event</a>
+      <a href="#contact" class="btn-secondary basis-cta" style="margin-top:0.8rem;">Vraag offerte aan</a>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- ADD-ONS -->
+<section class="addons" id="addons">
+  <div class="section-label">Add-ons</div>
+  <h2 class="section-title">Voeg toe wat<br><span class="gold">bij u past</span></h2>
+  <p class="addons-intro">Bouw uw boeking op met de add-ons hieronder. Combineer naar wens — wij maken er één naadloos geheel van.</p>
+
+  <div class="addons-grid fade-up">
+
+    <!-- Extra uur -->
+    <div class="addon-card">
+      <div class="addon-header">
+        <span class="addon-icon">⏱</span>
+        <p class="addon-title">Extra serviceuur</p>
+        <p class="addon-price">€ 150,-</p>
+      </div>
+      <div class="addon-body">
+        <p>Langer genieten? Boek er gewoon een uur bij. Dezelfde barista blijft — de koffie ook.</p>
+        <span class="addon-tag">Per uur · onbeperkt bij te boeken</span>
+      </div>
+    </div>
+
+    <!-- Extra personen -->
+    <div class="addon-card">
+      <div class="addon-header">
+        <span class="addon-icon">👥</span>
+        <p class="addon-title">Extra personen</p>
+        <p class="addon-price">€ 2,50 p.p.</p>
+      </div>
+      <div class="addon-body">
+        <p>Meer dan 100 gasten? Geen probleem — wij schalen mee.</p>
+        <ul class="addon-items">
+          <li>✓ € 2,50 per extra persoon boven 100</li>
+          <li>✓ Vanaf 100 gasten: 2e barista + € 35,-/uur</li>
+        </ul>
+        <span class="addon-tag">Altijd de beste service</span>
+      </div>
+    </div>
+
+    <!-- Koekjes -->
+    <div class="addon-card">
+      <div class="addon-header">
+        <span class="addon-icon">🍪</span>
+        <p class="addon-title">Huisgemaakte koekjes</p>
+        <p class="addon-price">€ 45,-</p>
+      </div>
+      <div class="addon-body">
+        <p>Vers gebakken, aangeboden bij de koffie. Het kleine detail dat het verschil maakt.</p>
+        <span class="addon-tag">Per 50 stuks · combineerbaar</span>
+      </div>
+    </div>
+
+    <!-- Limonade -->
+    <div class="addon-card">
+      <div class="addon-header">
+        <span class="addon-icon">🍋</span>
+        <p class="addon-title">Huisgemaakte limonade</p>
+        <p class="addon-price">€ 55,-</p>
+      </div>
+      <div class="addon-body">
+        <p>Vers geperst, gemaakt met liefde. Kies uw smaak:</p>
+        <ul class="addon-items">
+          <li>✓ Limoen-citroen</li>
+          <li>✓ Gember-citroen</li>
+        </ul>
+        <span class="addon-tag">Per 2 liter · ca. 15 glazen · mobiele bar uitbreiding inbegrepen</span>
+      </div>
+    </div>
+
+    <!-- Iced coffees -->
+    <div class="addon-card">
+      <div class="addon-header">
+        <span class="addon-icon">🧊</span>
+        <p class="addon-title">Vers gemaakte iced coffees</p>
+        <p class="addon-price">€ 4,50 p.g.</p>
+      </div>
+      <div class="addon-body">
+        <p>Barista-kwaliteit, ijskoud. Kies uw smaak:</p>
+        <ul class="addon-items">
+          <li>✓ Karamel &nbsp;✓ Classic &nbsp;✓ Spekkoek</li>
+          <li>✓ Smaak naar wens — vraag naar de opties</li>
+        </ul>
+        <span class="addon-tag">Min. 10 glazen p. smaak · mobiele bar uitbreiding inbegrepen</span>
+      </div>
+    </div>
+
+    <!-- Branding -->
+    <div class="addon-card">
+      <div class="addon-header gold-bg">
+        <span class="addon-icon">🏷</span>
+        <p class="addon-title">Branding & personalisatie</p>
+        <p class="addon-price">Op aanvraag</p>
+      </div>
+      <div class="addon-body">
+        <p>Maak het event écht van u:</p>
+        <ul class="addon-items">
+          <li>✓ Logo op bekers & servetten</li>
+          <li>✓ Gepersonaliseerde koffiekaart</li>
+          <li>✓ Koffiezakjes als relatiegeschenk</li>
+        </ul>
+        <span class="addon-tag">Maatwerk · neem contact op</span>
+      </div>
+    </div>
+
+    <!-- Reiskosten — full width -->
+    <div class="addon-card wide">
+      <div class="addon-header">
+        <span class="addon-icon">🚗</span>
+        <p class="addon-title">Buiten Rotterdam</p>
+        <p class="addon-price">€ 0,50/km</p>
+      </div>
+      <div class="addon-body">
+        <div>
+          <p><strong style="color:var(--cream)">Binnen Rotterdam: geen reiskosten.</strong></p>
+          <p style="margin-top:0.4rem;">Wij rijden graag naar u toe, ook buiten Rotterdam. Reiskosten worden vooraf transparant gecommuniceerd en op de offerte vermeld.</p>
+        </div>
+        <span class="addon-tag" style="white-space:nowrap;">Enkele reis · transparant op offerte</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- VOORWAARDEN -->
+<section class="voorwaarden">
+  <div class="section-label">Praktisch</div>
+  <h2 class="section-title">Alles <span class="gold">geregeld</span></h2>
+
+  <div class="voorwaarden-grid fade-up">
+    <div class="vw-item">
+      <p class="vw-label">Boeking</p>
+      <p class="vw-text">Minimaal 7 werkdagen van tevoren. Boek eenvoudig via info@blijeboon.com of bel 06-17068587.</p>
+    </div>
+    <div class="vw-item">
+      <p class="vw-label">Betaling</p>
+      <p class="vw-text">Factuur wordt na het event verstuurd. Betaaltermijn 14 dagen. Geen aanbetaling vereist.</p>
+    </div>
+    <div class="vw-item">
+      <p class="vw-label">Opstelling & locatie</p>
+      <p class="vw-text">Opdrachtgever zorgt voor voldoende vrije ruimte en eventuele parkeervergunning. Bij mobiele bar of service langer dan 3 uur: stroomaansluiting 230V verplicht.</p>
+    </div>
+    <div class="vw-item">
+      <p class="vw-label">Abonnementsklanten</p>
+      <p class="vw-text">Bestaande kantoorabonnementsklanten ontvangen altijd 10% korting op alle boekingen.</p>
+    </div>
+    <div class="vw-item">
+      <p class="vw-label">BTW</p>
+      <p class="vw-text">Alle genoemde prijzen zijn exclusief 21% BTW. KvK: 93026072 · BTW: NL004997079B24</p>
+    </div>
+    <div class="vw-item" style="background:rgba(201,168,76,0.06); border-color:rgba(201,168,76,0.25);">
+      <p class="vw-label" style="color:var(--gold);">Liever een offerte op maat?</p>
+      <p class="vw-text">Elke boeking is anders. Neem contact op — wij maken een voorstel dat past bij uw event, uw gasten en uw budget.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="contact">
+  <h2 class="kallisto">Klaar voor een<br>onvergetelijk event?</h2>
+  <p>Vraag een offerte op maat aan — wij komen graag naar u toe.</p>
+  <div style="position:relative; display:flex; gap:1rem; justify-content:center;">
+    <a href="mailto:info@blijeboon.com" class="btn-primary">Stuur een bericht</a>
+    <a href="tel:0617068587" class="btn-secondary">Bel ons direct</a>
+  </div>
+  <div class="cta-contacts">
+    <div class="cta-contact-item">
+      <span class="label">Email</span>
+      <span class="value">info@blijeboon.com</span>
+    </div>
+    <div class="cta-contact-item">
+      <span class="label">Telefoon</span>
+      <span class="value">06-17068587</span>
+    </div>
+    <div class="cta-contact-item">
+      <span class="label">Website</span>
+      <span class="value">blijeboon.com</span>
+    </div>
+    <div class="cta-contact-item">
+      <span class="label">Locatie</span>
+      <span class="value">Rotterdam & omgeving</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Blije Boon · Rotterdam · 2026</span>
+  <ul class="footer-links">
+    <li><a href="#">Abonnementen</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">Groothandel</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Blije Boon · Elke boon telt</span>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
